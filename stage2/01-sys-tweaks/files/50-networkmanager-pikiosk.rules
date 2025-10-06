@@ -1,0 +1,21 @@
+polkit.addRule(function(action, subject) {
+    if (subject.user == "ds") {
+        if ([
+            "org.freedesktop.NetworkManager.wifi.scan",
+            "org.freedesktop.NetworkManager.enable-disable-network",
+            "org.freedesktop.NetworkManager.enable-disable-wifi",
+            "org.freedesktop.NetworkManager.settings.modify.system",
+            "org.freedesktop.NetworkManager.settings.delete.system",
+            "org.freedesktop.NetworkManager.settings.modify.hostname",
+            "org.freedesktop.NetworkManager.network-control",
+            "org.freedesktop.NetworkManager.network-control.wifi",
+            "org.freedesktop.NetworkManager.network-control.ethernet",
+            "org.freedesktop.NetworkManager.network.activate",
+            "org.freedesktop.NetworkManager.network.deactivate",
+            "org.freedesktop.NetworkManager.settings.modify.vpn",
+            "org.freedesktop.NetworkManager.settings.delete.vpn"
+        ].indexOf(action.id) >= 0) {
+            return polkit.Result.YES;
+        }
+    }
+});
